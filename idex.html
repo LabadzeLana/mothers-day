@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="ka">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>დედის დღე</title>
+  <link rel="icon" type="image/png" href="heart.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --accent: #ff00cc;
+      --bg: #fff5fb;
+      --text: #2a0a1e;
+      --muted: #7a4060;
+    }
+
+    html,
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Soft light blobs */
+    .bg-blobs {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      animation: blobMove 12s ease-in-out infinite alternate;
+    }
+
+    .blob1 {
+      width: 600px;
+      height: 500px;
+      top: -150px;
+      left: -150px;
+      background: rgba(255, 0, 204, 0.09);
+    }
+
+    .blob2 {
+      width: 500px;
+      height: 600px;
+      bottom: -180px;
+      right: -120px;
+      background: rgba(255, 0, 204, 0.07);
+      animation-delay: 4s;
+    }
+
+    .blob3 {
+      width: 350px;
+      height: 350px;
+      top: 35%;
+      left: 35%;
+      background: rgba(255, 180, 230, 0.12);
+      animation-delay: 7s;
+    }
+
+    @keyframes blobMove {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+
+      100% {
+        transform: translate(25px, 18px) scale(1.06);
+      }
+    }
+
+    /* Falling hearts */
+    #fhbg {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .fh {
+      position: absolute;
+      top: -60px;
+      opacity: 0;
+      animation: fhfall linear infinite;
+    }
+
+    @keyframes fhfall {
+      0% {
+        opacity: 0;
+        transform: translateY(0) rotate(-12deg) scale(0.7);
+      }
+
+      7% {
+        opacity: 0.55;
+      }
+
+      90% {
+        opacity: 0.3;
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(108vh) rotate(18deg) scale(1.05);
+      }
+    }
+
+    /* Page */
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 24px;
+      text-align: center;
+    }
+
+    /* Entrance animation */
+    .content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: contentIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes contentIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Top hearts row */
+    .top-hearts {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 32px;
+      animation: fadeUp 0.9s 0.1s both;
+    }
+
+    .top-hearts svg {
+      animation: topBeat 2.2s ease-in-out infinite;
+    }
+
+    .top-hearts svg:nth-child(2) {
+      animation-delay: 0.35s;
+    }
+
+    .top-hearts svg:nth-child(3) {
+      animation-delay: 0.7s;
+    }
+
+    .top-hearts svg:nth-child(4) {
+      animation-delay: 1.05s;
+    }
+
+    .top-hearts svg:nth-child(5) {
+      animation-delay: 1.4s;
+    }
+
+    @keyframes topBeat {
+
+      0%,
+      100% {
+        transform: scale(1);
+      }
+
+      45% {
+        transform: scale(1.25);
+      }
+    }
+
+    /* Eyebrow */
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      opacity: 0.8;
+      margin-bottom: 14px;
+      animation: fadeUp 0.9s 0.2s both;
+    }
+
+    /* Headline */
+    .headline {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 10vw, 5.2rem);
+      font-style: italic;
+      line-height: 1.0;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+      animation: fadeUp 0.9s 0.3s both, headlineGlow 4s ease-in-out infinite alternate;
+    }
+
+    .headline .hl {
+      display: block;
+      color: #ff00cc;
+      text-shadow: 0 2px 30px rgba(255, 0, 204, 0.25);
+      animation: hlScale 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes headlineGlow {
+      0% {
+        text-shadow: 0 0 10px rgba(255, 0, 204, 0.1);
+      }
+
+      100% {
+        text-shadow: 0 0 25px rgba(255, 0, 204, 0.4);
+      }
+    }
+
+    @keyframes hlScale {
+      0% {
+        transform: scale(1);
+      }
+
+      100% {
+        transform: scale(1.05);
+      }
+    }
+
+    /* Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin: 32px auto;
+      width: 220px;
+      animation: fadeUp 0.9s 0.42s both;
+    }
+
+    .div-line {
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 0, 204, 0.25);
+    }
+
+    /* Body text */
+    .body {
+      max-width: 420px;
+      margin: 0 auto;
+      animation: fadeUp 0.9s 0.54s both;
+    }
+
+    .line {
+      font-size: clamp(1rem, 2.5vw, 1.18rem);
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 2;
+    }
+
+    .line strong {
+      color: #ff00cc;
+      font-weight: 500;
+    }
+
+    /* Bottom hearts */
+    .bottom-hearts {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 44px;
+      animation: fadeUp 0.9s 0.7s both;
+    }
+
+    .bottom-hearts svg:nth-child(1) {
+      animation: bhb 2s ease-in-out infinite 0s;
+    }
+
+    .bottom-hearts svg:nth-child(2) {
+      animation: bhbBig 1.6s ease-in-out infinite 0.15s;
+    }
+
+    .bottom-hearts svg:nth-child(3) {
+      animation: bhb 2s ease-in-out infinite 0.3s;
+    }
+
+    @keyframes bhb {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-6px);
+      }
+    }
+
+    @keyframes bhbBig {
+
+      0%,
+      100% {
+        transform: scale(1);
+        filter: drop-shadow(0 2px 8px rgba(255, 0, 204, 0.4));
+      }
+
+      40% {
+        transform: scale(1.22);
+        filter: drop-shadow(0 4px 20px rgba(255, 0, 204, 0.7));
+      }
+    }
+
+    /* Signature */
+    .sig-text {
+      position: relative;
+      z-index: 5;
+      margin-top: 60px;
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1.8rem;
+      color: var(--accent);
+      letter-spacing: 0.5em;
+      text-shadow: 0 0 15px rgba(255, 0, 204, 0.3);
+      animation: fadeUp 1s 0.8s both;
+    }
+
+    .sig {
+      margin-top: 20px;
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: rgba(120, 60, 90, 0.4);
+      letter-spacing: 0.06em;
+      animation: fadeUp 0.9s 0.8s both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-blobs">
+    <div class="blob blob1"></div>
+    <div class="blob blob2"></div>
+    <div class="blob blob3"></div>
+  </div>
+
+  <div id="fhbg"></div>
+
+  <div class="page">
+    <div class="content">
+
+      <!-- Top hearts -->
+      <div class="top-hearts">
+        <svg width="20" height="19" viewBox="0 0 100 90" fill="none">
+          <path
+            d="M50 82C50 82 8 54 8 27C8 14 18 5 30 5C38 5 46 10 50 17C54 10 62 5 70 5C82 5 92 14 92 27C92 54 50 82 50 82Z"
+            stroke="#ff00cc" stroke-width="7" />
+        </svg>
+        <svg width="26" height="24" viewBox="0 0 100 90" fill="none">
+          <path
+            d="M50 82C50 82 8 54 8 27C8 14 18 5 30 5C38 5 46 10 50 17C54 10 62 5 70 5C82 5 92 14 92 27C92 54 50 82 50 82Z"
+            fill="#ff00cc" stroke="white" stroke-width="5" />
+        </svg>
+        <svg width="32" height="30" viewBox="0 0 100 90" fill="none">
+          <path
+            d="M50 82C50 82 8 54 8 27C8 14 18 5 30 5C38 5 46 10 50 17C54 10 62 5 70 5C82 5 92 14 92 27C92 54 50 82 50 82Z"
+            stroke="#ff00cc" stroke-width="7" />
+        </svg>
+        <svg width="26" height="24" viewBox="0 0 100 90" fill="none">
+          <path
+            d="M50 82C50 82 8 54 8 27C8 14 18 5 30 5C38 5 46 10 50 17C54 10 62 5 70 5C82 5 92 14 92 27C92 54 50 82 50 82Z"
+            fill="#ff00cc" stroke="white" stroke-width="5" />
+        </svg>
+        <svg width="20" height="19" viewBox="0 0 100 90" fill="none">
+          <path
+            d="M50 82C50 82 8 54 8 27C8 14 18 5 30 5C38 5 46 10 50 17C54 10 62 5 70 5C82 5 92 14 92 27C92 54 50 82 50 82Z"
+            stroke="#ff00cc" stroke-width="7" />
+        </svg>
+      </div>
+
+      <div class="eyebrow">happy mother's day</div>
+
+      <div class="headline">
+        დედის დღეს
+        <span class="hl">გილოცავ დედიკო</span>
+      </div>
+
+      <div class="divider">
+        <div class="div-line"></div>
+        <svg width="18" height="17" viewBox="0 0 100 90" fill="none">
+          <path
+            d="M50 82C50 82 8 54 8 27C8 14 18 5 30 5C38 5 46 10 50 17C54 10 62 5 70 5C82 5 92 14 92 27C92 54 50 82 50 82Z"
+            fill="#ff00cc" />
+        </svg>
+        <div class="div-line"></div>
+      </div>
+
+      <div class="body">
+        <p class="line">შენ <strong>საუკეთესო დედა</strong> ხარ,</p>
+        <p class="line">მადლობა, რომ ყოველთვის ჩემს გვერდით ხარ.</p>
+        <br>
+        <p class="line">შენი დამსახურებაა, თუკი</p>
+        <p class="line"><strong>რამე კარგია ჩემში</strong></p>
+        <p class="line">და რომ ბედნიერი ადამიანი ვარ.</p>
+        <br>
+        <br>
+        <p class="line">ყველაზე <strong>ლამაზი დედიკო</strong> ხარ</p>
+      </div>
+
+      <div class="bottom-hearts">
+        <svg width="28" height="26" viewBox="0 0 100 90" fill="none">
+          <path
+            d="M50 82C50 82 8 54 8 27C8 14 18 5 30 5C38 5 46 10 50 17C54 10 62 5 70 5C82 5 92 14 92 27C92 54 50 82 50 82Z"
+            stroke="#ff00cc" stroke-width="7" />
+        </svg>
+        <svg width="62" height="58" viewBox="0 0 100 90" fill="none">
+          <path
+            d="M50 82C50 82 8 54 8 27C8 14 18 5 30 5C38 5 46 10 50 17C54 10 62 5 70 5C82 5 92 14 92 27C92 54 50 82 50 82Z"
+            fill="#ff00cc" stroke="white" stroke-width="4" />
+        </svg>
+        <svg width="28" height="26" viewBox="0 0 100 90" fill="none">
+          <path
+            d="M50 82C50 82 8 54 8 27C8 14 18 5 30 5C38 5 46 10 50 17C54 10 62 5 70 5C82 5 92 14 92 27C92 54 50 82 50 82Z"
+            stroke="#ff00cc" stroke-width="7" />
+        </svg>
+      </div>
+
+      <div class="sig-text">მ ი ყ ვ ა რ ხ ა რ</div>
+
+      <div class="sig">with all my love &nbsp;&mdash;&nbsp; forever</div>
+
+    </div>
+  </div>
+
+  <script>
+    const NS = 'http://www.w3.org/2000/svg';
+    function makeHeart(filled, size) {
+      const svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('width', size);
+      svg.setAttribute('height', Math.round(size * 0.93));
+      svg.setAttribute('viewBox', '0 0 100 90');
+      const p = document.createElementNS(NS, 'path');
+      p.setAttribute('d', 'M50 82C50 82 8 54 8 27C8 14 18 5 30 5C38 5 46 10 50 17C54 10 62 5 70 5C82 5 92 14 92 27C92 54 50 82 50 82Z');
+      if (filled) {
+        p.setAttribute('fill', '#ff00cc');
+        p.setAttribute('stroke', 'rgba(255,245,251,0.6)');
+        p.setAttribute('stroke-width', '4');
+      } else {
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke', '#ff00cc');
+        p.setAttribute('stroke-width', '7');
+      }
+      svg.appendChild(p);
+      return svg;
+    }
+
+    const bg = document.getElementById('fhbg');
+    for (let i = 0; i < 28; i++) {
+      const filled = Math.random() > 0.5;
+      const size = Math.round(Math.random() * 26 + 10);
+      const svg = makeHeart(filled, size);
+      svg.classList.add('fh');
+      svg.style.left = Math.random() * 100 + 'vw';
+      svg.style.animationDuration = (Math.random() * 10 + 9) + 's';
+      svg.style.animationDelay = (Math.random() * 16) + 's';
+      bg.appendChild(svg);
+    }
+  </script>
+</body>
+
+</html>
